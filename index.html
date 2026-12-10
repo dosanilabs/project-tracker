@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Project &amp; Cleanup Tracker</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f0f2f6;
+      --text: #16181d;
+      --muted: #666d7c;
+      --border: #e2e6ee;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --text: #eef1f6;
+      --muted: #9aa2b2;
+      --border: #2a303d;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input, button, textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    select, input {
+      padding: 8px 11px;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .project-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-title-group h2 {
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-header h3 {
+      font-size: 0.98rem;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input[type="text"] {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 0.88rem;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .item.done span.item-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .empty-msg {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 10px 0;
+    }
+
+    .storage-footer {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Project &amp; Cleanup Tracker</h1>
+        <p>Local browser storage • GitHub Pages ready</p>
+      </div>
+      <div class="header-actions">
+        <select id="projectSelect" aria-label="Select Project"></select>
+        <button class="btn-primary" id="openNewProjectBtn">+ New Project</button>
+        <button id="copyReportBtn">Copy Summary</button>
+        <button id="exportJsonBtn">Export JSON</button>
+        <button id="importJsonBtn">Import JSON</button>
+        <input type="file" id="importFileInput" accept=".json" hidden />
+        <button id="themeToggleBtn" title="Toggle Theme">Theme</button>
+      </div>
+    </header>
+
+    <section class="project-meta" id="projectMeta"></section>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <main class="sections-grid">
+      <!-- 1. TASKS -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Tasks (Done vs Remaining)</h3>
+        </div>
+        <form class="add-row" id="taskForm">
+          <input type="text" id="taskInput" placeholder="Add a task..." required />
+          <select id="taskPriority">
+            <option value="Normal">Normal</option>
+            <option value="High">High</option>
+          </select>
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="remaining">Remaining</button>
+          <button class="filter-btn" data-filter="done">Completed</button>
+        </div>
+        <ul class="item-list" id="taskList"></ul>
+      </div>
+
+      <!-- 2. WIDGETS IN USE -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Widgets &amp; Components in Use</h3>
+        </div>
+        <form class="add-row" id="widgetForm">
+          <input type="text" id="widgetInput" placeholder="Widget / block / shortcode name..." required />
+          <select id="widgetStatus">
+            <option value="Active">Active</option>
+            <option value="Needs Tweaks">Needs Tweaks</option>
+            <option value="Temporary">Temporary</option>
+          </select>
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+        <ul class="item-list" id="widgetList"></ul>
+      </div>
+
+      <!-- 3. CLEANUP BEFORE LAUNCH -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Remove Before Launch ("Hatana Hai")</h3>
+        </div>
+        <form class="add-row" id="cleanupForm">
+          <input type="text" id="cleanupInput" placeholder="Test form, dummy post, debug code..." required />
+          <button type="submit" class="btn-primary">Add</button>
+        </form>
+        <ul class="item-list" id="cleanupList"></ul>
+      </div>
+    </main>
+
+    <footer class="storage-footer">
+      <div id="storageInfo">Storage: Checking...</div>
+      <button class="btn-danger" id="deleteProjectBtn">Delete Current Project</button>
+    </footer>
+  </div>
+
+  <!-- NEW PROJECT MODAL -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal">
+      <h3>Create New Project</h3>
+      <form id="newProjectForm">
+        <div class="form-group">
+          <label for="projName">Project Name *</label>
+          <input type="text" id="projName" placeholder="e.g. Client Site Redesign" required />
+        </div>
+        <div class="form-group">
+          <label for="projEnv">Environment / Stack</label>
+          <input type="text" id="projEnv" placeholder="e.g. WordPress + Staging" />
+        </div>
+        <div class="form-group">
+          <label for="projStatus">Status</label>
+          <select id="projStatus">
+            <option value="In Progress">In Progress</option>
+            <option value="Pre-Launch Cleanup">Pre-Launch Cleanup</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "gh_project_cleanup_tracker_v1";
+    const SCHEMA_VERSION = 1;
+
+    function createSampleState() {
+      const id = "proj_" + Date.now();
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        theme: "light",
+        activeProjectId: id,
+        projects: [
+          {
+            id,
+            name: "Sample Web Project",
+            env: "Staging / Live",
+            status: "In Progress",
+            tasks: [
+              { id: "t1", text: "Setup header & navigation", priority: "High", done: true },
+              { id: "t2", text: "Verify mobile responsive layout", priority: "Normal", done: false }
+            ],
+            widgets: [
+              { id: "w1", text: "Hero Banner Slider", status: "Active" },
+              { id: "w2", text: "Debug Info Box", status: "Temporary" }
+            ],
+            cleanups: [
+              { id: "c1", text: "Remove test form submissions", done: false },
+              { id: "c2", text: "Delete temporary demo page", done: false }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createSampleState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.projects) || parsed.projects.length === 0) {
+          return createSampleState();
+        }
+        return parsed;
+      } catch (err) {
+        console.warn("Storage read error, resetting:", err);
+        return createSampleState();
+      }
+    }
+
+    let state = loadState();
+    let currentTaskFilter = "all";
+
+    function saveState() {
+      try {
+        state.schemaVersion = SCHEMA_VERSION;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateStorageInfo();
+      } catch (err) {
+        showToast("Storage full or blocked in browser");
+      }
+    }
+
+    function updateStorageInfo() {
+      const raw = localStorage.getItem(STORAGE_KEY) || "";
+      const kb = (new Blob([raw]).size / 1024).toFixed(2);
+      document.getElementById("storageInfo").textContent =
+        `LocalStorage Key: ${STORAGE_KEY} • Size: ${kb} KB • Projects: ${state.projects.length}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getActiveProject() {
+      return state.projects.find((p) => p.id === state.activeProjectId) || state.projects[0];
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme || "light");
+    }
+
+    function render() {
+      applyTheme();
+      const proj = getActiveProject();
+      state.activeProjectId = proj.id;
+
+      // Project selector
+      const select = document.getElementById("projectSelect");
+      select.innerHTML = state.projects
+        .map((p) => `<option value="${p.id}" ${p.id === proj.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`)
+        .join("");
+
+      const pendingCleanups = proj.cleanups.filter((c) => !c.done).length;
+      const doneTasks = proj.tasks.filter((t) => t.done).length;
+      const pct = proj.tasks.length ? Math.round((doneTasks / proj.tasks.length) * 100) : 0;
+
+      // Project meta bar
+      const badgeClass =
+        proj.status === "Completed" ? "badge-ok" :
+        proj.status === "Pre-Launch Cleanup" ? "badge-warn" : "badge-ok";
+
+      document.getElementById("projectMeta").innerHTML = `
+        <div class="project-title-group">
+          <h2>${escapeHtml(proj.name)}</h2>
+          <span class="badge ${badgeClass}">${escapeHtml(proj.status)}</span>
+          ${proj.env ? `<span class="tag">${escapeHtml(proj.env)}</span>` : ""}
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:var(--muted);margin-right:6px;">Status:</label>
+          <select id="inlineStatusSelect">
+            <option value="In Progress" ${proj.status === "In Progress" ? "selected" : ""}>In Progress</option>
+            <option value="Pre-Launch Cleanup" ${proj.status === "Pre-Launch Cleanup" ? "selected" : ""}>Pre-Launch Cleanup</option>
+            <option value="Completed" ${proj.status === "Completed" ? "selected" : ""}>Completed</option>
+          </select>
+        </div>
+      `;
+
+      document.getElementById("inlineStatusSelect").addEventListener("change", (e) => {
+        proj.status = e.target.value;
+        saveState();
+        render();
+      });
+
+      // Stats
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Task Progress</div>
+          <div class="stat-value">${pct}%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tasks Done</div>
+          <div class="stat-value">${doneTasks} / ${proj.tasks.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Widgets Tracked</div>
+          <div class="stat-value">${proj.widgets.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Cleanup ("Hatana Hai")</div>
+          <div class="stat-value" style="color:${pendingCleanups > 0 ? "var(--danger)" : "var(--ok)"}">${pendingCleanups}</div>
+        </div>
+      `;
+
+      renderTasks(proj);
+      renderWidgets(proj);
+      renderCleanups(proj);
+      updateStorageInfo();
+    }
+
+    function renderTasks(proj) {
+      const filtered = proj.tasks.filter((t) => {
+        if (currentTaskFilter === "remaining") return !t.done;
+        if (currentTaskFilter === "done") return t.done;
+        return true;
+      });
+
+      const list = document.getElementById("taskList");
+      if (!filtered.length) {
+        list.innerHTML = `<li class="empty-msg">No tasks in this view.</li>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map(
+          (t) => `
+          <li class="item ${t.done ? "done" : ""}">
+            <div class="item-left">
+              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+              <span class="item-text">${escapeHtml(t.text)}</span>
+              <span class="tag">${escapeHtml(t.priority)}</span>
+            </div>
+            <button class="btn-danger" onclick="deleteTask('${t.id}')">✕</button>
+          </li>`
+        )
+        .join("");
+    }
+
+    function renderWidgets(proj) {
+      const list = document.getElementById("widgetList");
+      if (!proj.widgets.length) {
+        list.innerHTML = `<li class="empty-msg">No widgets added yet.</li>`;
+        return;
+      }
+
+      list.innerHTML = proj.widgets
+        .map(
+          (w) => `
+          <li class="item">
+            <div class="item-left">
+              <span class="item-text">${escapeHtml(w.text)}</span>
+              <span class="tag">${escapeHtml(w.status)}</span>
+            </div>
+            <button class="btn-danger" onclick="deleteWidget('${w.id}')">✕</button>
+          </li>`
+        )
+        .join("");
+    }
+
+    function renderCleanups(proj) {
+      const list = document.getElementById("cleanupList");
+      if (!proj.cleanups.length) {
+        list.innerHTML = `<li class="empty-msg">No cleanup items listed.</li>`;
+        return;
+      }
+
+      list.innerHTML = proj.cleanups
+        .map(
+          (c) => `
+          <li class="item ${c.done ? "done" : ""}">
+            <div class="item-left">
+              <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleCleanup('${c.id}')" />
+              <span class="item-text">${escapeHtml(c.text)}</span>
+              <span class="tag">${c.done ? "Removed" : "To Remove"}</span>
+            </div>
+            <button class="btn-danger" onclick="deleteCleanup('${c.id}')">✕</button>
+          </li>`
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Mutations
+    window.toggleTask = (id) => {
+      const proj = getActiveProject();
+      const item = proj.tasks.find((t) => t.id === id);
+      if (item) { item.done = !item.done; saveState(); render(); }
+    };
+
+    window.deleteTask = (id) => {
+      const proj = getActiveProject();
+      proj.tasks = proj.tasks.filter((t) => t.id !== id);
+      saveState(); render();
+    };
+
+    window.deleteWidget = (id) => {
+      const proj = getActiveProject();
+      proj.widgets = proj.widgets.filter((w) => w.id !== id);
+      saveState(); render();
+    };
+
+    window.toggleCleanup = (id) => {
+      const proj = getActiveProject();
+      const item = proj.cleanups.find((c) => c.id === id);
+      if (item) { item.done = !item.done; saveState(); render(); }
+    };
+
+    window.deleteCleanup = (id) => {
+      const proj = getActiveProject();
+      proj.cleanups = proj.cleanups.filter((c) => c.id !== id);
+      saveState(); render();
+    };
+
+    // Forms & Controls
+    document.getElementById("projectSelect").addEventListener("change", (e) => {
+      state.activeProjectId = e.target.value;
+      saveState();
+      render();
+    });
+
+    document.getElementById("taskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("taskInput");
+      const priority = document.getElementById("taskPriority").value;
+      getActiveProject().tasks.unshift({
+        id: "t_" + Date.now(),
+        text: input.value.trim(),
+        priority,
+        done: false
+      });
+      input.value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("widgetForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("widgetInput");
+      const status = document.getElementById("widgetStatus").value;
+      getActiveProject().widgets.unshift({
+        id: "w_" + Date.now(),
+        text: input.value.trim(),
+        status
+      });
+      input.value = "";
+      saveState();
+      render();
+    });
+
+    document.getElementById("cleanupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("cleanupInput");
+      getActiveProject().cleanups.unshift({
+        id: "c_" + Date.now(),
+        text: input.value.trim(),
+        done: false
+      });
+      input.value = "";
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTaskFilter = btn.dataset.filter;
+        renderTasks(getActiveProject());
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById("projectModal");
+    document.getElementById("openNewProjectBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("cancelModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("newProjectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("projName").value.trim();
+      const env = document.getElementById("projEnv").value.trim();
+      const status = document.getElementById("projStatus").value;
+      const newProj = {
+        id: "proj_" + Date.now(),
+        name,
+        env,
+        status,
+        tasks: [],
+        widgets: [],
+        cleanups: []
+      };
+      state.projects.push(newProj);
+      state.activeProjectId = newProj.id;
+      saveState();
+      modal.classList.remove("open");
+      e.target.reset();
+      render();
+      showToast("Project created");
+    });
+
+    document.getElementById("deleteProjectBtn").addEventListener("click", () => {
+      if (state.projects.length === 1) {
+        showToast("At least one project must remain");
+        return;
+      }
+      const proj = getActiveProject();
+      state.projects = state.projects.filter((p) => p.id !== proj.id);
+      state.activeProjectId = state.projects[0].id;
+      saveState();
+      render();
+      showToast("Project deleted");
+    });
+
+    // Export / Import / Copy / Theme
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "project-tracker-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded");
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported.projects) || !imported.projects.length) {
+            throw new Error("Invalid format");
+          }
+          state = {
+            schemaVersion: SCHEMA_VERSION,
+            theme: imported.theme || state.theme || "light",
+            activeProjectId: imported.projects[0].id,
+            projects: imported.projects
+          };
+          saveState();
+          render();
+          showToast("Backup restored");
+        } catch {
+          showToast("Invalid JSON backup file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("copyReportBtn").addEventListener("click", () => {
+      const proj = getActiveProject();
+      const doneTasks = proj.tasks.filter((t) => t.done);
+      const remTasks = proj.tasks.filter((t) => !t.done);
+      const pendingCleanups = proj.cleanups.filter((c) => !c.done);
+
+      const summary = [
+        `Project: ${proj.name} (${proj.status})`,
+        `Tasks Done: ${doneTasks.length}/${proj.tasks.length} | Remaining: ${remTasks.length}`,
+        `Widgets: ${proj.widgets.map((w) => `${w.text} [${w.status}]`).join(", ") || "None"}`,
+        `Pending Cleanup: ${pendingCleanups.map((c) => c.text).join(", ") || "None"}`
+      ].join("\n");
+
+      navigator.clipboard.writeText(summary).then(() => showToast("Summary copied to clipboard"));
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    render();
+  </script>
+</body>
+</html>
