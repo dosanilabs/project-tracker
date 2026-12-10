@@ -9,53 +9,47 @@
       --bg: #F8F5EF;
       --surface: #FFFFFF;
       --surface-alt: #F1ECE3;
-      --surface-hover: #EAE3D7;
-      --text: #1C1B18;
-      --muted: #6E6A61;
-      --border: #E4DDD0;
-      --accent: #1C1B18;
+      --text: #1B1A17;
+      --muted: #6C675E;
+      --border: #E5DEC9;
+      --accent: #1B1A17;
       --accent-text: #F8F5EF;
       --gold: #9A7B3E;
-      --gold-bg: rgba(154, 123, 62, 0.12);
-      --ecom: #1E5B70;
-      --ecom-bg: rgba(30, 91, 112, 0.11);
-      --brochure: #6B4E71;
-      --brochure-bg: rgba(107, 78, 113, 0.11);
-      --charity: #1E6B4B;
-      --charity-bg: rgba(30, 107, 75, 0.11);
-      --danger: #B43232;
-      --danger-bg: rgba(180, 50, 50, 0.10);
-      --ok: #1E6B4B;
-      --ok-bg: rgba(30, 107, 75, 0.12);
+      --gold-soft: rgba(154, 123, 62, 0.12);
+      --ecom: #1D5C73;
+      --ecom-bg: rgba(29, 92, 115, 0.11);
+      --brochure: #6A4C72;
+      --brochure-bg: rgba(106, 76, 114, 0.11);
+      --charity: #1E6A4A;
+      --charity-bg: rgba(30, 106, 74, 0.11);
+      --danger: #B33434;
+      --danger-bg: rgba(179, 52, 52, 0.10);
       --radius-lg: 14px;
       --radius-md: 10px;
-      --radius-sm: 7px;
-      --shadow: 0 2px 10px rgba(28, 27, 24, 0.04);
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(27, 26, 23, 0.04);
     }
 
     [data-theme="dark"] {
       --bg: #121210;
       --surface: #1A1917;
       --surface-alt: #23211E;
-      --surface-hover: #2C2A26;
-      --text: #F3EFE6;
-      --muted: #9D978B;
-      --border: #2F2D28;
-      --accent: #E6DEC8;
+      --text: #F4F0E6;
+      --muted: #9E988C;
+      --border: #2E2C27;
+      --accent: #EFE8D8;
       --accent-text: #121210;
-      --gold: #D4B475;
-      --gold-bg: rgba(212, 180, 117, 0.14);
-      --ecom: #67B7D1;
-      --ecom-bg: rgba(103, 183, 209, 0.14);
-      --brochure: #C49ECC;
-      --brochure-bg: rgba(196, 158, 204, 0.14);
-      --charity: #68C99E;
-      --charity-bg: rgba(104, 201, 158, 0.14);
-      --danger: #F07171;
-      --danger-bg: rgba(240, 113, 113, 0.14);
-      --ok: #68C99E;
-      --ok-bg: rgba(104, 201, 158, 0.14);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --gold: #D5B574;
+      --gold-soft: rgba(213, 181, 116, 0.14);
+      --ecom: #68B8D4;
+      --ecom-bg: rgba(104, 184, 212, 0.14);
+      --brochure: #C69ECE;
+      --brochure-bg: rgba(198, 158, 206, 0.14);
+      --charity: #68CA9F;
+      --charity-bg: rgba(104, 202, 159, 0.14);
+      --danger: #F27474;
+      --danger-bg: rgba(242, 116, 116, 0.14);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -66,19 +60,16 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* Layout Shell */
-    .app-shell {
+    .shell {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 270px 1fr;
       min-height: 100vh;
     }
 
     @media (max-width: 860px) {
-      .app-shell { grid-template-columns: 1fr; }
+      .shell { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
     }
 
@@ -86,27 +77,27 @@
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 22px 16px;
+      padding: 20px 15px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .brand {
+    .brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 4px;
     }
 
-    .brand-title {
-      font-size: 1.05rem;
+    .brand-name {
       font-weight: 700;
+      font-size: 1.05rem;
       letter-spacing: -0.02em;
     }
 
-    .brand-sub {
-      font-size: 0.75rem;
+    .brand-tag {
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -120,7 +111,7 @@
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -142,7 +133,7 @@
       border-color: transparent;
       background: transparent;
       color: var(--muted);
-      padding: 5px 8px;
+      padding: 6px 8px;
     }
 
     .btn-ghost:hover { color: var(--text); background: var(--surface-alt); }
@@ -157,14 +148,14 @@
 
     .btn-danger:hover { background: var(--danger-bg); }
 
-    .type-filters {
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
     }
 
-    .pill-filter {
-      font-size: 0.74rem;
+    .pill {
+      font-size: 0.73rem;
       padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -173,94 +164,77 @@
       cursor: pointer;
     }
 
-    .pill-filter.active {
+    .pill.active {
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
     }
 
-    .project-list {
+    .proj-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex: 1;
       overflow-y: auto;
     }
 
-    .proj-card {
-      padding: 11px 12px;
+    .proj-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--bg);
+      color: var(--text);
       cursor: pointer;
       transition: 0.15s ease;
-      text-align: left;
     }
 
-    .proj-card:hover { background: var(--surface-alt); }
+    .proj-item:hover { background: var(--surface-alt); }
 
-    .proj-card.active {
+    .proj-item.active {
       background: var(--surface-alt);
       border-color: var(--gold);
       box-shadow: inset 3px 0 0 var(--gold);
     }
 
-    .proj-card-top {
+    .proj-item-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .proj-card-name {
+    .proj-item-title {
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .proj-card-meta {
+    .proj-item-sub {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
-    .mini-bar {
-      height: 4px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 7px;
-    }
-
-    .mini-bar-fill {
-      height: 100%;
-      background: var(--gold);
-      transition: width 0.25s ease;
-    }
-
-    /* Badges */
     .badge {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
       white-space: nowrap;
     }
 
     .type-Ecommerce { background: var(--ecom-bg); color: var(--ecom); }
     .type-Brochure { background: var(--brochure-bg); color: var(--brochure); }
     .type-Charity { background: var(--charity-bg); color: var(--charity); }
-    .badge-gold { background: var(--gold-bg); color: var(--gold); }
-    .badge-ok { background: var(--ok-bg); color: var(--ok); }
-    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
 
-    .sidebar-footer {
+    .sidebar-foot {
       border-top: 1px solid var(--border);
       padding-top: 12px;
       display: grid;
@@ -268,52 +242,82 @@
       gap: 6px;
     }
 
-    /* Main Workspace */
-    .main-area {
+    /* Main Area */
+    .main {
       padding: 24px 28px 60px;
-      max-width: 1120px;
+      max-width: 1080px;
       width: 100%;
       margin: 0 auto;
     }
 
     @media (max-width: 600px) {
-      .main-area { padding: 16px 14px 50px; }
+      .main { padding: 16px 14px 48px; }
     }
 
-    .topbar {
+    /* Welcome / Empty View */
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 580px;
+      margin: 40px auto;
+    }
+
+    .welcome-card h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .type-preview-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    /* Active Project View */
+    .header-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .title-area h1 {
-      font-size: 1.45rem;
+    .header-bar h1 {
+      font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
-    .subtitle-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 5px;
-      font-size: 0.83rem;
+    .header-sub {
+      font-size: 0.82rem;
       color: var(--muted);
+      margin-top: 3px;
     }
 
-    .top-controls {
+    .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     select, input, textarea {
@@ -331,145 +335,97 @@
       border-color: var(--gold);
     }
 
-    /* KPI Strip */
-    .kpi-grid {
+    .metrics-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
 
-    .kpi-card {
+    .metric {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       box-shadow: var(--shadow);
     }
 
-    .kpi-label {
-      font-size: 0.76rem;
+    .metric-label {
+      font-size: 0.74rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .kpi-value {
-      font-size: 1.55rem;
+    .metric-val {
+      font-size: 1.45rem;
       font-weight: 700;
-      margin-top: 4px;
-      letter-spacing: -0.02em;
+      margin-top: 3px;
     }
 
-    .kpi-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Navigation Tabs */
-    .nav-tabs {
+    .tabs {
       display: flex;
       gap: 6px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       overflow-x: auto;
     }
 
-    .tab-btn {
-      padding: 10px 15px;
+    .tab {
+      padding: 9px 14px;
       border: none;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
     }
 
-    .tab-btn:hover { color: var(--text); }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--text); border-bottom-color: var(--gold); }
 
-    .tab-btn.active {
-      color: var(--text);
-      border-bottom-color: var(--gold);
-    }
-
-    .tab-count {
-      font-size: 0.72rem;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      color: var(--muted);
-    }
-
-    /* Panels */
-    .panel {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
     }
 
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .panel-header h2 {
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
-
-    .add-bar {
+    .add-form {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .add-bar input[type="text"] {
+    .add-form input[type="text"] {
       flex: 1;
-      min-width: 210px;
+      min-width: 200px;
     }
 
-    .sub-filters {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .item-list {
+    .list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .item-row {
+    .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 13px;
-      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg);
-      transition: 0.15s ease;
     }
 
-    .item-row:hover { background: var(--surface-alt); }
-
-    .item-left {
+    .row-left {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -477,40 +433,40 @@
       min-width: 0;
     }
 
-    .item-left input[type="checkbox"] {
+    .row-left input[type="checkbox"] {
       width: 16px;
       height: 16px;
       accent-color: var(--gold);
       cursor: pointer;
     }
 
-    .item-text {
-      font-size: 0.9rem;
+    .row-text {
+      font-size: 0.89rem;
       word-break: break-word;
     }
 
-    .item-row.done .item-text {
+    .row.done .row-text {
       text-decoration: line-through;
-      opacity: 0.58;
+      opacity: 0.55;
     }
 
-    .item-right {
+    .row-right {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .notes-box {
+    textarea.notes {
       width: 100%;
-      min-height: 190px;
+      min-height: 170px;
       resize: vertical;
-      line-height: 1.6;
       background: var(--bg);
+      line-height: 1.6;
     }
 
-    .storage-strip {
-      margin-top: 22px;
+    .footer-bar {
+      margin-top: 20px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -523,19 +479,18 @@
     }
 
     /* Modal */
-    .modal-backdrop {
+    .backdrop {
       position: fixed;
       inset: 0;
       background: rgba(18, 18, 16, 0.55);
-      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 50;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
@@ -543,37 +498,27 @@
       border-radius: var(--radius-lg);
       padding: 22px;
       width: 100%;
-      max-width: 450px;
+      max-width: 430px;
       box-shadow: var(--shadow);
     }
 
-    .modal h3 { font-size: 1.1rem; margin-bottom: 4px; }
-    .modal p.modal-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .modal h3 { font-size: 1.08rem; margin-bottom: 12px; }
 
-    .form-group { margin-bottom: 12px; }
-    .form-group label {
+    .field { margin-bottom: 12px; }
+    .field label {
       display: block;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
-    .form-group input, .form-group select { width: 100%; }
+    .field input, .field select { width: 100%; }
 
-    .checkbox-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.83rem;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .modal-actions {
+    .modal-foot {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .toast {
@@ -582,7 +527,7 @@
       right: 20px;
       background: var(--accent);
       color: var(--accent-text);
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       font-size: 0.83rem;
       font-weight: 500;
@@ -597,94 +542,71 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- LEFT SIDEBAR -->
+  <div class="shell">
+    <!-- SIDEBAR -->
     <aside class="sidebar">
-      <div class="brand">
+      <div class="brand-row">
         <div>
-          <div class="brand-title">LaunchPad Studio</div>
-          <div class="brand-sub">Project &amp; Pre-Launch Tracker</div>
+          <div class="brand-name">Project Tracker</div>
+          <div class="brand-tag">Local • Staging • Live</div>
         </div>
-        <button class="btn btn-ghost" id="themeBtn" title="Switch Theme">◐</button>
+        <button class="btn btn-ghost" id="themeBtn" title="Toggle Theme">◐</button>
       </div>
 
-      <button class="btn btn-primary" id="newProjOpenBtn" style="width:100%;">+ New Project</button>
+      <button class="btn btn-primary" id="openCreateBtn" style="width:100%;">+ New Project</button>
 
-      <div class="type-filters" id="typeFilterBar">
-        <button class="pill-filter active" data-type="All">All</button>
-        <button class="pill-filter" data-type="Ecommerce">Ecommerce</button>
-        <button class="pill-filter" data-type="Brochure">Brochure</button>
-        <button class="pill-filter" data-type="Charity">Charity</button>
+      <div class="filter-pills" id="typeFilters">
+        <button class="pill active" data-type="All">All</button>
+        <button class="pill" data-type="Ecommerce">Ecommerce</button>
+        <button class="pill" data-type="Brochure">Brochure</button>
+        <button class="pill" data-type="Charity">Charity</button>
       </div>
 
-      <div class="project-list" id="projectList"></div>
+      <div class="proj-list" id="sidebarProjects"></div>
 
-      <div class="sidebar-footer">
+      <div class="sidebar-foot">
         <button class="btn" id="exportBtn">Export JSON</button>
         <button class="btn" id="importBtn">Import JSON</button>
         <input type="file" id="importInput" accept=".json" hidden />
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-area">
-      <div class="topbar" id="topbar"></div>
-
-      <section class="kpi-grid" id="kpiGrid"></section>
-
-      <nav class="nav-tabs" id="navTabs">
-        <button class="tab-btn active" data-tab="tasks">
-          Tasks &amp; Scope <span class="tab-count" id="countTasks">0</span>
-        </button>
-        <button class="tab-btn" data-tab="widgets">
-          Widgets &amp; Modules <span class="tab-count" id="countWidgets">0</span>
-        </button>
-        <button class="tab-btn" data-tab="cleanup">
-          Remove Before Launch <span class="tab-count" id="countCleanup">0</span>
-        </button>
-        <button class="tab-btn" data-tab="notes">
-          Handover Notes
-        </button>
-      </nav>
-
-      <section class="panel" id="workspacePanel"></section>
-
-      <footer class="storage-strip">
-        <span id="storageMeta">LocalStorage active</span>
-        <button class="btn-danger" id="deleteProjBtn">Delete Project</button>
-      </footer>
-    </main>
+    <!-- MAIN WORKSPACE -->
+    <main class="main" id="mainContainer"></main>
   </div>
 
-  <!-- NEW PROJECT MODAL -->
-  <div class="modal-backdrop" id="newProjModal">
+  <!-- CREATE PROJECT MODAL -->
+  <div class="backdrop" id="createModal">
     <div class="modal">
-      <h3>Start a New Project</h3>
-      <p class="modal-desc">Choose a project type to load tailored tasks, widgets, and pre-launch cleanup items.</p>
-      <form id="newProjForm">
-        <div class="form-group">
-          <label for="pName">Project Name *</label>
-          <input type="text" id="pName" placeholder="e.g. Orphans in Need / Brand Store" required />
+      <h3>Create Project</h3>
+      <form id="createForm">
+        <div class="field">
+          <label for="projName">Project Name *</label>
+          <input type="text" id="projName" placeholder="e.g. Storefront / Campaign Site" required />
         </div>
-        <div class="form-group">
-          <label for="pType">Project Type *</label>
-          <select id="pType">
+        <div class="field">
+          <label for="projType">Project Type *</label>
+          <select id="projType">
             <option value="Ecommerce">Ecommerce</option>
             <option value="Brochure">Brochure</option>
             <option value="Charity">Charity</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="pDomain">Domain / Staging URL</label>
-          <input type="text" id="pDomain" placeholder="e.g. staging.clientsite.com" />
+        <div class="field">
+          <label for="projStatus">Current Stage</label>
+          <select id="projStatus">
+            <option value="Local">Local</option>
+            <option value="Staging">Staging</option>
+            <option value="Live">Live</option>
+          </select>
         </div>
-        <label class="checkbox-label">
-          <input type="checkbox" id="pLoadPreset" checked />
-          Pre-fill starter checklist for selected project type
-        </label>
-        <div class="modal-actions">
-          <button type="button" class="btn" id="cancelProjBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Project</button>
+        <div class="field">
+          <label for="projUrl">URL / Reference (Optional)</label>
+          <input type="text" id="projUrl" placeholder="e.g. local, staging link, or repo" />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="closeCreateBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Start Project</button>
         </div>
       </form>
     </div>
@@ -693,107 +615,38 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "launchpad_studio_tracker_v2";
-    const SCHEMA_VERSION = 2;
+    const STORAGE_KEY = "pt_tracker_v3";
+    const SCHEMA_VERSION = 3;
 
-    const TYPE_PRESETS = {
-      Ecommerce: {
-        tasks: [
-          { text: "Home, Shop Archive & Single Product page layout", tag: "Core", done: false },
-          { text: "Cart slide-out, Checkout & Order confirmation flow", tag: "Checkout", done: false },
-          { text: "Payment gateway & shipping zones verification", tag: "Payments", done: false },
-          { text: "Mobile responsive & speed optimization pass", tag: "QA", done: false }
-        ],
-        widgets: [
-          { text: "Mini Cart Drawer", status: "Active" },
-          { text: "Product Filter & Variation Swatches", status: "Active" },
-          { text: "Promo Announcement Bar", status: "Temporary" }
-        ],
-        cleanups: [
-          { text: "Remove dummy/test products & test orders", done: false },
-          { text: "Switch payment gateway from Sandbox to Live keys", done: false },
-          { text: "Disable staging noindex & debug logs", done: false }
-        ]
-      },
-      Brochure: {
-        tasks: [
-          { text: "Home, About, Services & Case Studies templates", tag: "Pages", done: false },
-          { text: "Mega Menu, Pinned Header & Footer links", tag: "Global", done: false },
-          { text: "Contact / Lead inquiry form & email notifications", tag: "Forms", done: false },
-          { text: "Cross-browser & mobile responsive QA", tag: "QA", done: false }
-        ],
-        widgets: [
-          { text: "Hero Showcase Slider", status: "Active" },
-          { text: "Client Logos & Testimonials Carousel", status: "Active" },
-          { text: "Lead Capture Form", status: "Needs Tweaks" }
-        ],
-        cleanups: [
-          { text: "Remove Lorem Ipsum / placeholder copy", done: false },
-          { text: "Delete test form entries & sample blog posts", done: false },
-          { text: "Verify live recipient email on Contact form", done: false }
-        ]
-      },
-      Charity: {
-        tasks: [
-          { text: "Home, Appeal Listing & Appeal Detail variations", tag: "Appeals", done: false },
-          { text: "Donate Slide-out Panel, Checkout & Payment Status pages", tag: "Donation", done: false },
-          { text: "Zakat Calculator & Sponsorship listing setup", tag: "Modules", done: false },
-          { text: "Donation receipt email template & mobile QA", tag: "QA", done: false }
-        ],
-        widgets: [
-          { text: "Pinned Donate Bar", status: "Active" },
-          { text: "Zakat Calculator Widget", status: "Active" },
-          { text: "Orphan Sponsorship Filter & Slideout", status: "Active" }
-        ],
-        cleanups: [
-          { text: "Remove test donation transactions & dummy appeals", done: false },
-          { text: "Switch Stripe/PayPal donation keys to Live", done: false },
-          { text: "Remove temporary staging banners & debug scripts", done: false }
-        ]
-      }
-    };
-
-    function createInitialState() {
-      const id = "proj_" + Date.now();
-      const preset = TYPE_PRESETS.Charity;
+    function emptyState() {
       return {
         schemaVersion: SCHEMA_VERSION,
         theme: "light",
-        activeProjectId: id,
-        projects: [
-          {
-            id,
-            name: "Orphans in Need — Pillar",
-            type: "Charity",
-            domain: "staging.oin.org",
-            status: "In Progress",
-            notes: "Standard Pillar framework setup. Verify mobile homepage alignment and live payment keys before handover.",
-            tasks: preset.tasks.map((t, i) => ({ id: "t_" + i + "_" + Date.now(), ...t })),
-            widgets: preset.widgets.map((w, i) => ({ id: "w_" + i + "_" + Date.now(), ...w })),
-            cleanups: preset.cleanups.map((c, i) => ({ id: "c_" + i + "_" + Date.now(), ...c }))
-          }
-        ]
+        activeProjectId: null,
+        projects: []
       };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
+        if (!raw) return emptyState();
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.projects) || !parsed.projects.length) {
-          return createInitialState();
-        }
-        return parsed;
+        if (!parsed || !Array.isArray(parsed.projects)) return emptyState();
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          theme: parsed.theme === "dark" ? "dark" : "light",
+          activeProjectId: parsed.activeProjectId || null,
+          projects: parsed.projects
+        };
       } catch {
-        return createInitialState();
+        return emptyState();
       }
     }
 
     let state = loadState();
-    let sidebarTypeFilter = "All";
+    let typeFilter = "All";
     let activeTab = "tasks";
-    let taskSubFilter = "all";
 
     function saveState() {
       try {
@@ -812,423 +665,342 @@
       setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function esc(str) {
-      return String(str ?? "")
+    function esc(s) {
+      return String(s ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function getActiveProject() {
+    function getCurrentProject() {
+      if (!state.projects.length) return null;
       return state.projects.find((p) => p.id === state.activeProjectId) || state.projects[0];
     }
 
     function updateStorageMeta() {
+      const el = document.getElementById("storageMeta");
+      if (!el) return;
       const raw = localStorage.getItem(STORAGE_KEY) || "";
       const kb = (new Blob([raw]).size / 1024).toFixed(2);
-      document.getElementById("storageMeta").textContent =
-        `Saved in LocalStorage (${kb} KB) • ${state.projects.length} Project(s)`;
+      el.textContent = `LocalStorage (${kb} KB) • ${state.projects.length} Project(s)`;
     }
 
-    function renderAll() {
+    function render() {
       document.documentElement.setAttribute("data-theme", state.theme || "light");
-      const proj = getActiveProject();
-      state.activeProjectId = proj.id;
-
-      renderSidebar(proj);
-      renderTopbar(proj);
-      renderKpis(proj);
-      updateTabCounts(proj);
-      renderActiveTab(proj);
-      updateStorageMeta();
+      renderSidebar();
+      renderMain();
+      saveState();
     }
 
-    function renderSidebar(activeProj) {
-      const list = document.getElementById("projectList");
-      const filtered = state.projects.filter((p) =>
-        sidebarTypeFilter === "All" ? true : p.type === sidebarTypeFilter
-      );
+    function renderSidebar() {
+      const list = document.getElementById("sidebarProjects");
+      const items = state.projects.filter((p) => (typeFilter === "All" ? true : p.type === typeFilter));
 
-      if (!filtered.length) {
-        list.innerHTML = `<div style="font-size:0.82rem;color:var(--muted);padding:8px;">No ${sidebarTypeFilter} projects yet.</div>`;
+      if (!items.length) {
+        list.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:10px 4px;">No projects yet. Create one to begin.</div>`;
         return;
       }
 
-      list.innerHTML = filtered
+      const active = getCurrentProject();
+      list.innerHTML = items
         .map((p) => {
           const done = p.tasks.filter((t) => t.done).length;
-          const pct = p.tasks.length ? Math.round((done / p.tasks.length) * 100) : 0;
-          const pendingClean = p.cleanups.filter((c) => !c.done).length;
           return `
-            <button class="proj-card ${p.id === activeProj.id ? "active" : ""}" onclick="selectProject('${p.id}')">
-              <div class="proj-card-top">
-                <span class="proj-card-name">${esc(p.name)}</span>
+            <button class="proj-item ${active && active.id === p.id ? "active" : ""}" onclick="selectProj('${p.id}')">
+              <div class="proj-item-top">
+                <span class="proj-item-title">${esc(p.name)}</span>
                 <span class="badge type-${esc(p.type)}">${esc(p.type)}</span>
               </div>
-              <div class="proj-card-meta">
-                <span>${pct}% done</span>
-                <span>${pendingClean > 0 ? pendingClean + " to remove" : "Clean"}</span>
+              <div class="proj-item-sub">
+                <span>${esc(p.status)}</span>
+                <span>${done}/${p.tasks.length} tasks</span>
               </div>
-              <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
             </button>`;
         })
         .join("");
     }
 
-    function renderTopbar(proj) {
-      const pendingClean = proj.cleanups.filter((c) => !c.done).length;
-      document.getElementById("topbar").innerHTML = `
-        <div class="title-area">
-          <h1>
-            ${esc(proj.name)}
-            <span class="badge type-${esc(proj.type)}">${esc(proj.type)}</span>
-            ${pendingClean === 0 && proj.cleanups.length > 0
-              ? `<span class="badge badge-ok">Launch Ready</span>`
-              : pendingClean > 0
-              ? `<span class="badge badge-danger">${pendingClean} Cleanup Pending</span>`
-              : ""}
-          </h1>
-          <div class="subtitle-row">
-            <span>${proj.domain ? esc(proj.domain) : "No domain set"}</span>
-            <span>•</span>
-            <span>${esc(proj.status)}</span>
+    function renderMain() {
+      const main = document.getElementById("mainContainer");
+      const proj = getCurrentProject();
+
+      if (!proj) {
+        main.innerHTML = `
+          <div class="welcome-card">
+            <h1>Project Tracker</h1>
+            <p>Track tasks, active widgets, notes, and cleanup items across <strong>Local</strong>, <strong>Staging</strong>, and <strong>Live</strong> stages.</p>
+            <div class="type-preview-row">
+              <span class="badge type-Ecommerce">Ecommerce</span>
+              <span class="badge type-Brochure">Brochure</span>
+              <span class="badge type-Charity">Charity</span>
+            </div>
+            <button class="btn btn-primary" onclick="openCreateModal()">+ Create New Project</button>
+          </div>
+        `;
+        return;
+      }
+
+      state.activeProjectId = proj.id;
+      const doneTasks = proj.tasks.filter((t) => t.done).length;
+      const openCleanup = proj.cleanups.filter((c) => !c.done).length;
+
+      main.innerHTML = `
+        <div class="header-bar">
+          <div>
+            <h1>
+              ${esc(proj.name)}
+              <span class="badge type-${esc(proj.type)}">${esc(proj.type)}</span>
+              <span class="badge badge-gold">${esc(proj.status)}</span>
+            </h1>
+            <div class="header-sub">${proj.url ? esc(proj.url) : "Project workspace"}</div>
+          </div>
+          <div class="header-actions">
+            <select id="stageSelect" aria-label="Project Stage">
+              <option value="Local" ${proj.status === "Local" ? "selected" : ""}>Local</option>
+              <option value="Staging" ${proj.status === "Staging" ? "selected" : ""}>Staging</option>
+              <option value="Live" ${proj.status === "Live" ? "selected" : ""}>Live</option>
+            </select>
+            <button class="btn" id="copyBtn">Copy Summary</button>
           </div>
         </div>
-        <div class="top-controls">
-          <select id="statusSelect" aria-label="Project Status">
-            <option value="In Progress" ${proj.status === "In Progress" ? "selected" : ""}>In Progress</option>
-            <option value="Pre-Launch Cleanup" ${proj.status === "Pre-Launch Cleanup" ? "selected" : ""}>Pre-Launch Cleanup</option>
-            <option value="Completed" ${proj.status === "Completed" ? "selected" : ""}>Completed</option>
-          </select>
-          <button class="btn" id="copySummaryBtn">Copy Status Report</button>
+
+        <div class="metrics-row">
+          <div class="metric">
+            <div class="metric-label">Current Stage</div>
+            <div class="metric-val">${esc(proj.status)}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Tasks Done</div>
+            <div class="metric-val">${doneTasks} / ${proj.tasks.length}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Widgets in Use</div>
+            <div class="metric-val">${proj.widgets.length}</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Cleanup Left</div>
+            <div class="metric-val">${openCleanup}</div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab ${activeTab === "tasks" ? "active" : ""}" onclick="switchTab('tasks')">Tasks (${proj.tasks.length})</button>
+          <button class="tab ${activeTab === "widgets" ? "active" : ""}" onclick="switchTab('widgets')">Widgets (${proj.widgets.length})</button>
+          <button class="tab ${activeTab === "cleanup" ? "active" : ""}" onclick="switchTab('cleanup')">Cleanup (${openCleanup})</button>
+          <button class="tab ${activeTab === "notes" ? "active" : ""}" onclick="switchTab('notes')">Notes</button>
+        </div>
+
+        <div class="card" id="tabBody"></div>
+
+        <div class="footer-bar">
+          <span id="storageMeta">LocalStorage active</span>
+          <button class="btn-danger" onclick="deleteCurrentProject()">Delete Project</button>
         </div>
       `;
 
-      document.getElementById("statusSelect").addEventListener("change", (e) => {
-        const nextStatus = e.target.value;
-        const leftClean = proj.cleanups.filter((c) => !c.done).length;
-        if (nextStatus === "Completed" && leftClean > 0) {
-          toast(`Reminder: ${leftClean} cleanup item(s) still unchecked!`);
-        }
-        proj.status = nextStatus;
-        saveState();
-        renderAll();
+      updateStorageMeta();
+
+      document.getElementById("stageSelect").addEventListener("change", (e) => {
+        proj.status = e.target.value;
+        render();
+        toast("Stage set to " + proj.status);
       });
 
-      document.getElementById("copySummaryBtn").addEventListener("click", () => {
-        const done = proj.tasks.filter((t) => t.done).length;
-        const rem = proj.tasks.filter((t) => !t.done);
-        const cleanLeft = proj.cleanups.filter((c) => !c.done);
-        const report = [
-          `*${proj.name}* (${proj.type} • ${proj.status})`,
-          `Progress: ${done}/${proj.tasks.length} tasks completed`,
-          `Remaining Tasks: ${rem.map((t) => t.text).join(", ") || "None"}`,
-          `Active Widgets: ${proj.widgets.map((w) => `${w.text} (${w.status})`).join(", ") || "None"}`,
-          `Remove Before Launch: ${cleanLeft.map((c) => c.text).join(", ") || "All clear"}`
+      document.getElementById("copyBtn").addEventListener("click", () => {
+        const lines = [
+          `Project: ${proj.name} (${proj.type}) — ${proj.status}`,
+          `Tasks: ${doneTasks}/${proj.tasks.length} completed`,
+          `Widgets: ${proj.widgets.map((w) => w.name).join(", ") || "None"}`,
+          `Cleanup remaining: ${proj.cleanups.filter((c) => !c.done).map((c) => c.text).join(", ") || "None"}`
         ].join("\n");
-        navigator.clipboard.writeText(report).then(() => toast("Status report copied"));
+        navigator.clipboard.writeText(lines).then(() => toast("Summary copied"));
       });
+
+      renderTabBody(proj);
     }
 
-    function renderKpis(proj) {
-      const done = proj.tasks.filter((t) => t.done).length;
-      const total = proj.tasks.length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      const tempWidgets = proj.widgets.filter((w) => w.status === "Temporary").length;
-      const pendingClean = proj.cleanups.filter((c) => !c.done).length;
-
-      document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">Completion</div>
-          <div class="kpi-value">${pct}%</div>
-          <div class="kpi-sub">${done} of ${total} tasks done</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Remaining Tasks</div>
-          <div class="kpi-value">${total - done}</div>
-          <div class="kpi-sub">Active scope items</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Widgets / Modules</div>
-          <div class="kpi-value">${proj.widgets.length}</div>
-          <div class="kpi-sub">${tempWidgets} marked temporary</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Remove Before Launch</div>
-          <div class="kpi-value" style="color:${pendingClean > 0 ? "var(--danger)" : "var(--ok)"}">${pendingClean}</div>
-          <div class="kpi-sub">${pendingClean > 0 ? "Must clean before live" : "Ready for launch"}</div>
-        </div>
-      `;
-    }
-
-    function updateTabCounts(proj) {
-      document.getElementById("countTasks").textContent = proj.tasks.length;
-      document.getElementById("countWidgets").textContent = proj.widgets.length;
-      document.getElementById("countCleanup").textContent = proj.cleanups.filter((c) => !c.done).length;
-    }
-
-    function renderActiveTab(proj) {
-      const panel = document.getElementById("workspacePanel");
+    function renderTabBody(proj) {
+      const el = document.getElementById("tabBody");
 
       if (activeTab === "tasks") {
-        const visibleTasks = proj.tasks.filter((t) => {
-          if (taskSubFilter === "remaining") return !t.done;
-          if (taskSubFilter === "done") return t.done;
-          return true;
-        });
-
-        panel.innerHTML = `
-          <div class="panel-header">
-            <h2>Tasks &amp; Deliverables</h2>
-          </div>
-          <form class="add-bar" id="taskForm">
-            <input type="text" id="tText" placeholder="Add page, feature, or fix..." required />
-            <input type="text" id="tTag" placeholder="Module tag (e.g. Checkout)" style="max-width:175px;" />
+        el.innerHTML = `
+          <form class="add-form" id="taskAddForm">
+            <input type="text" id="newTaskText" placeholder="Add task or progress item..." required />
             <button type="submit" class="btn btn-primary">Add Task</button>
           </form>
-          <div class="sub-filters">
-            <button class="pill-filter ${taskSubFilter === "all" ? "active" : ""}" onclick="setTaskFilter('all')">All (${proj.tasks.length})</button>
-            <button class="pill-filter ${taskSubFilter === "remaining" ? "active" : ""}" onclick="setTaskFilter('remaining')">Remaining (${proj.tasks.filter(t => !t.done).length})</button>
-            <button class="pill-filter ${taskSubFilter === "done" ? "active" : ""}" onclick="setTaskFilter('done')">Completed (${proj.tasks.filter(t => t.done).length})</button>
-          </div>
-          <ul class="item-list">
-            ${visibleTasks.length ? visibleTasks.map((t) => `
-              <li class="item-row ${t.done ? "done" : ""}">
-                <div class="item-left">
-                  <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleItem('tasks','${t.id}')" />
-                  <span class="item-text">${esc(t.text)}</span>
+          <ul class="list">
+            ${proj.tasks.length ? proj.tasks.map((t) => `
+              <li class="row ${t.done ? "done" : ""}">
+                <div class="row-left">
+                  <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleEntry('tasks','${t.id}')" />
+                  <span class="row-text">${esc(t.text)}</span>
                 </div>
-                <div class="item-right">
-                  ${t.tag ? `<span class="badge badge-gold">${esc(t.tag)}</span>` : ""}
-                  <button class="btn-danger" onclick="removeItem('tasks','${t.id}')">Remove</button>
+                <div class="row-right">
+                  <button class="btn-danger" onclick="deleteEntry('tasks','${t.id}')">Remove</button>
                 </div>
-              </li>`).join("") : `<li style="color:var(--muted);font-size:0.86rem;padding:8px 0;">No tasks in this filter.</li>`}
+              </li>`).join("") : `<li style="color:var(--muted);font-size:0.86rem;">No tasks added yet.</li>`}
           </ul>
         `;
-
-        document.getElementById("taskForm").addEventListener("submit", (e) => {
+        document.getElementById("taskAddForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          proj.tasks.unshift({
-            id: "t_" + Date.now(),
-            text: document.getElementById("tText").value.trim(),
-            tag: document.getElementById("tTag").value.trim() || "General",
-            done: false
-          });
-          saveState();
-          renderAll();
+          const input = document.getElementById("newTaskText");
+          proj.tasks.unshift({ id: "t_" + Date.now(), text: input.value.trim(), done: false });
+          render();
         });
       }
 
       if (activeTab === "widgets") {
-        panel.innerHTML = `
-          <div class="panel-header">
-            <h2>Widgets, Shortcodes &amp; Integrations in Use</h2>
-          </div>
-          <form class="add-bar" id="widgetForm">
-            <input type="text" id="wText" placeholder="Widget or plugin module name..." required />
-            <select id="wStatus">
-              <option value="Active">Active</option>
-              <option value="Needs Tweaks">Needs Tweaks</option>
-              <option value="Temporary">Temporary (Remove Later)</option>
-            </select>
+        el.innerHTML = `
+          <form class="add-form" id="widgetAddForm">
+            <input type="text" id="newWidgetName" placeholder="Widget, block, slider, or module..." required />
+            <input type="text" id="newWidgetNote" placeholder="Location / note (optional)" style="max-width:210px;" />
             <button type="submit" class="btn btn-primary">Add Widget</button>
           </form>
-          <ul class="item-list">
+          <ul class="list">
             ${proj.widgets.length ? proj.widgets.map((w) => `
-              <li class="item-row">
-                <div class="item-left">
-                  <span class="item-text">${esc(w.text)}</span>
+              <li class="row">
+                <div class="row-left">
+                  <span class="row-text"><strong>${esc(w.name)}</strong>${w.note ? " — <span style='color:var(--muted);'>" + esc(w.note) + "</span>" : ""}</span>
                 </div>
-                <div class="item-right">
-                  <select onchange="changeWidgetStatus('${w.id}', this.value)" style="padding:4px 8px;font-size:0.78rem;">
-                    <option value="Active" ${w.status === "Active" ? "selected" : ""}>Active</option>
-                    <option value="Needs Tweaks" ${w.status === "Needs Tweaks" ? "selected" : ""}>Needs Tweaks</option>
-                    <option value="Temporary" ${w.status === "Temporary" ? "selected" : ""}>Temporary</option>
-                  </select>
-                  <button class="btn-danger" onclick="removeItem('widgets','${w.id}')">Remove</button>
+                <div class="row-right">
+                  <button class="btn-danger" onclick="deleteEntry('widgets','${w.id}')">Remove</button>
                 </div>
-              </li>`).join("") : `<li style="color:var(--muted);font-size:0.86rem;padding:8px 0;">No widgets tracked yet.</li>`}
+              </li>`).join("") : `<li style="color:var(--muted);font-size:0.86rem;">No widgets recorded yet.</li>`}
           </ul>
         `;
-
-        document.getElementById("widgetForm").addEventListener("submit", (e) => {
+        document.getElementById("widgetAddForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          proj.widgets.unshift({
-            id: "w_" + Date.now(),
-            text: document.getElementById("wText").value.trim(),
-            status: document.getElementById("wStatus").value
-          });
-          saveState();
-          renderAll();
+          const name = document.getElementById("newWidgetName").value.trim();
+          const note = document.getElementById("newWidgetNote").value.trim();
+          proj.widgets.unshift({ id: "w_" + Date.now(), name, note });
+          render();
         });
       }
 
       if (activeTab === "cleanup") {
-        panel.innerHTML = `
-          <div class="panel-header">
-            <h2>Remove Before Going Live ("Hatana Hai")</h2>
-          </div>
-          <form class="add-bar" id="cleanupForm">
-            <input type="text" id="cText" placeholder="Dummy products, test forms, sandbox keys, debug banner..." required />
-            <button type="submit" class="btn btn-primary">Add Cleanup Item</button>
+        el.innerHTML = `
+          <form class="add-form" id="cleanupAddForm">
+            <input type="text" id="newCleanupText" placeholder="Item to remove or clean up later..." required />
+            <button type="submit" class="btn btn-primary">Add Item</button>
           </form>
-          <ul class="item-list">
+          <ul class="list">
             ${proj.cleanups.length ? proj.cleanups.map((c) => `
-              <li class="item-row ${c.done ? "done" : ""}">
-                <div class="item-left">
-                  <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleItem('cleanups','${c.id}')" />
-                  <span class="item-text">${esc(c.text)}</span>
+              <li class="row ${c.done ? "done" : ""}">
+                <div class="row-left">
+                  <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleEntry('cleanups','${c.id}')" />
+                  <span class="row-text">${esc(c.text)}</span>
                 </div>
-                <div class="item-right">
-                  <span class="badge ${c.done ? "badge-ok" : "badge-danger"}">${c.done ? "Cleaned" : "Pending Removal"}</span>
-                  <button class="btn-danger" onclick="removeItem('cleanups','${c.id}')">Delete</button>
+                <div class="row-right">
+                  <button class="btn-danger" onclick="deleteEntry('cleanups','${c.id}')">Remove</button>
                 </div>
-              </li>`).join("") : `<li style="color:var(--muted);font-size:0.86rem;padding:8px 0;">No pre-launch cleanup items added.</li>`}
+              </li>`).join("") : `<li style="color:var(--muted);font-size:0.86rem;">No cleanup items added.</li>`}
           </ul>
         `;
-
-        document.getElementById("cleanupForm").addEventListener("submit", (e) => {
+        document.getElementById("cleanupAddForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          proj.cleanups.unshift({
-            id: "c_" + Date.now(),
-            text: document.getElementById("cText").value.trim(),
-            done: false
-          });
-          saveState();
-          renderAll();
+          const input = document.getElementById("newCleanupText");
+          proj.cleanups.unshift({ id: "c_" + Date.now(), text: input.value.trim(), done: false });
+          render();
         });
       }
 
       if (activeTab === "notes") {
-        panel.innerHTML = `
-          <div class="panel-header">
-            <h2>Handover &amp; Environment Notes</h2>
-            <span style="font-size:0.78rem;color:var(--muted);">Auto-saves as you type</span>
-          </div>
-          <textarea class="notes-box" id="notesBox" placeholder="Staging notes, credentials reminder, client feedback...">${esc(proj.notes || "")}</textarea>
+        el.innerHTML = `
+          <textarea class="notes" id="projNotes" placeholder="Project notes, links, or updates...">${esc(proj.notes || "")}</textarea>
         `;
-
-        document.getElementById("notesBox").addEventListener("input", (e) => {
+        document.getElementById("projNotes").addEventListener("input", (e) => {
           proj.notes = e.target.value;
           saveState();
         });
       }
     }
 
-    // Global Handlers
-    window.selectProject = (id) => {
+    // Actions
+    window.selectProj = (id) => {
       state.activeProjectId = id;
-      saveState();
-      renderAll();
+      render();
     };
 
-    window.setTaskFilter = (f) => {
-      taskSubFilter = f;
-      renderActiveTab(getActiveProject());
+    window.switchTab = (tab) => {
+      activeTab = tab;
+      renderMain();
     };
 
-    window.toggleItem = (listKey, id) => {
-      const proj = getActiveProject();
-      const item = proj[listKey].find((x) => x.id === id);
+    window.toggleEntry = (key, id) => {
+      const proj = getCurrentProject();
+      const item = proj[key].find((x) => x.id === id);
       if (item) {
         item.done = !item.done;
-        saveState();
-        renderAll();
+        render();
       }
     };
 
-    window.removeItem = (listKey, id) => {
-      const proj = getActiveProject();
-      proj[listKey] = proj[listKey].filter((x) => x.id !== id);
-      saveState();
-      renderAll();
+    window.deleteEntry = (key, id) => {
+      const proj = getCurrentProject();
+      proj[key] = proj[key].filter((x) => x.id !== id);
+      render();
     };
 
-    window.changeWidgetStatus = (id, status) => {
-      const proj = getActiveProject();
-      const w = proj.widgets.find((x) => x.id === id);
-      if (w) {
-        w.status = status;
-        saveState();
-        renderKpis(proj);
-      }
+    window.deleteCurrentProject = () => {
+      const proj = getCurrentProject();
+      if (!proj) return;
+      state.projects = state.projects.filter((p) => p.id !== proj.id);
+      state.activeProjectId = state.projects[0]?.id || null;
+      render();
+      toast("Project deleted");
     };
 
-    // Sidebar type filters
-    document.querySelectorAll("#typeFilterBar .pill-filter").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#typeFilterBar .pill-filter").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        sidebarTypeFilter = btn.dataset.type;
-        renderSidebar(getActiveProject());
-      });
+    window.openCreateModal = () => {
+      document.getElementById("createModal").classList.add("open");
+      setTimeout(() => document.getElementById("projName").focus(), 40);
+    };
+
+    document.getElementById("openCreateBtn").addEventListener("click", openCreateModal);
+    document.getElementById("closeCreateBtn").addEventListener("click", () => {
+      document.getElementById("createModal").classList.remove("open");
     });
 
-    // Main Tabs
-    document.querySelectorAll("#navTabs .tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#navTabs .tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        renderActiveTab(getActiveProject());
-      });
-    });
-
-    // Modal
-    const modal = document.getElementById("newProjModal");
-    document.getElementById("newProjOpenBtn").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("cancelProjBtn").addEventListener("click", () => modal.classList.remove("open"));
-
-    document.getElementById("newProjForm").addEventListener("submit", (e) => {
+    document.getElementById("createForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("pName").value.trim();
-      const type = document.getElementById("pType").value;
-      const domain = document.getElementById("pDomain").value.trim();
-      const loadPreset = document.getElementById("pLoadPreset").checked;
-      const preset = TYPE_PRESETS[type];
-      const now = Date.now();
+      const name = document.getElementById("projName").value.trim();
+      const type = document.getElementById("projType").value;
+      const status = document.getElementById("projStatus").value;
+      const url = document.getElementById("projUrl").value.trim();
 
       const newProj = {
-        id: "proj_" + now,
+        id: "proj_" + Date.now(),
         name,
         type,
-        domain,
-        status: "In Progress",
+        status,
+        url,
         notes: "",
-        tasks: loadPreset ? preset.tasks.map((t, i) => ({ id: `t_${i}_${now}`, ...t })) : [],
-        widgets: loadPreset ? preset.widgets.map((w, i) => ({ id: `w_${i}_${now}`, ...w })) : [],
-        cleanups: loadPreset ? preset.cleanups.map((c, i) => ({ id: `c_${i}_${now}`, ...c })) : []
+        tasks: [],
+        widgets: [],
+        cleanups: []
       };
 
       state.projects.unshift(newProj);
       state.activeProjectId = newProj.id;
-      saveState();
-      modal.classList.remove("open");
+      document.getElementById("createModal").classList.remove("open");
       e.target.reset();
-      document.getElementById("pLoadPreset").checked = true;
-      renderAll();
-      toast(`${type} project created`);
+      activeTab = "tasks";
+      render();
+      toast("Project created");
     });
 
-    document.getElementById("deleteProjBtn").addEventListener("click", () => {
-      if (state.projects.length <= 1) {
-        toast("At least one project must remain");
-        return;
-      }
-      const proj = getActiveProject();
-      state.projects = state.projects.filter((p) => p.id !== proj.id);
-      state.activeProjectId = state.projects[0].id;
-      saveState();
-      renderAll();
-      toast("Project deleted");
+    document.querySelectorAll("#typeFilters .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#typeFilters .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        typeFilter = btn.dataset.type;
+        renderSidebar();
+      });
     });
 
-    // Theme & JSON Backup
     document.getElementById("themeBtn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      renderAll();
+      render();
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
@@ -1236,10 +1008,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `launchpad-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `project-tracker-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      toast("Backup JSON downloaded");
+      toast("Backup exported");
     });
 
     document.getElementById("importBtn").addEventListener("click", () => {
@@ -1253,25 +1025,24 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (!Array.isArray(data.projects) || !data.projects.length) throw new Error();
+          if (!Array.isArray(data.projects)) throw new Error();
           state = {
             schemaVersion: SCHEMA_VERSION,
-            theme: data.theme || state.theme || "light",
-            activeProjectId: data.projects[0].id,
+            theme: data.theme === "dark" ? "dark" : "light",
+            activeProjectId: data.projects[0]?.id || null,
             projects: data.projects
           };
-          saveState();
-          renderAll();
-          toast("Backup restored");
+          render();
+          toast("Backup imported");
         } catch {
-          toast("Invalid backup file");
+          toast("Invalid JSON file");
         }
       };
       reader.readAsText(file);
       e.target.value = "";
     });
 
-    renderAll();
+    render();
   </script>
 </body>
 </html>
